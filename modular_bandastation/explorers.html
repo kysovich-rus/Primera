@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="dmdoc.css"><title>modular_bandastation/explorers/README.md - BandaStation</title></head><body><header><a href="index.html">BandaStation</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Экспедиционный корпус <aside>modular_bandastation/explorers/README.md</aside> <a href="https://github.com/kysovich-rus/Primera/blob/e05c1a7f0eb5f449277654e01e8b76ff94011978/modular_bandastation/explorers/README.md"><img src="git.png" width="16" height="16" title="modular_bandastation/explorers/README.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Самостоятельный отдел Нанотрейзен, подчинённый Центральному Командованию.
+Глава состоит в командовании станции. В профиле овермапы штат: глава, пилот,
+полевой медик, полевой инженер и три исследователя. Новые специализированные роли
+включаются только на картах с настройкой <code>overmap</code>; обычные конфиги карт
+сохранены, в том числе их прежние лимиты существующего исследователя.
+Сама существующая должность Explorer общая: изменения её отдела, доступов и
+снаряжения действуют и на обычных картах. Перенос файлов сохраняет её typepaths.
+Базовая зарплата идёт из гражданского бюджета.
+Научные лаборатории, медицинский и инженерный отделы не открываются автоматически.
+Все сотрудники сохраняют доступ в EVA, техтоннели, внешние шлюзы и Врата.</p>
+<p>Канал «Экспедиция»: 136.3, <code>:x</code> / <code>:ч</code>; у главы дополнительно командный канал.
+Существующая гарнитура сохраняет переключатель коротковолнового режима.
+Терминал вызова кораблей принимает доступ корпуса или командования.</p>
+<h2 id="для-маппинга">Для маппинга</h2>
+<p>Помещение и склад размещаются отдельно. Доступ корпуса — <code>ACCESS_EXPLORER</code>,
+кабинет главы и оружейный шкаф — <code>ACCESS_EXPEDITION_LEADER</code>. Шкафчики пилота, медика и инженера
+открывают только <code>ACCESS_EXPEDITION_PILOT</code>, <code>ACCESS_EXPEDITION_MEDIC</code>, <code>ACCESS_EXPEDITION_ENGINEER</code>; у главы есть все три.</p>
+<table><thead><tr><th>Объект</th><th>Typepath</th></tr></thead><tbody>
+<tr><td>Зона корпуса</td><td><code>/area/station/expedition</code></td></tr>
+<tr><td>Спавн исследователя</td><td><code>/obj/effect/landmark/start/explorer</code></td></tr>
+<tr><td>Спавн главы</td><td><code>/obj/effect/landmark/start/explorer/leader</code></td></tr>
+<tr><td>Спавн пилота</td><td><code>/obj/effect/landmark/start/explorer/pilot</code></td></tr>
+<tr><td>Спавн медика</td><td><code>/obj/effect/landmark/start/explorer/medic</code></td></tr>
+<tr><td>Спавн инженера</td><td><code>/obj/effect/landmark/start/explorer/engineer</code></td></tr>
+</tbody></table>
+<p>До размещения отдельных спавнов специалисты используют существующую точку
+исследователя. Автомаппер ищет её сначала в зоне корпуса, затем в зоне Врат.
+Явно расставленные точки специалистов имеют приоритет. Оружия в стартовом
+снаряжении нет; шкаф ещё необходимо разместить на карте.</p>
+<p>Полевые комплекты используют существующие инструменты, медицину и систему проб
+<code>expedition_science</code>. PDA содержит редактируемый шаблон <code>field_notes.TXT</code>;
+автоматического заполнения журнала эта версия не добавляет.
+Источники формы: <a href="ATTRIBUTION.md">ATTRIBUTION.md</a>.</p>
+<h2 id="одежда-и-raven">Одежда и Raven</h2>
+<p>Гардероб уже размещён в центральном холле Raven: <code>(10,16,1)</code> в шаблоне корабля,
+слева от продольного прохода. Аварийные и пожарные шкафы сохранены.
+В нём по семь серых, синих, зелёных и песочных форм, служебных ботинок,
+рабочих перчаток, курток, разгрузок и двух вариантов ножен; пилотский шлем один.
+Всего 71 предмет, вместимость шкафа 80.</p>
+<p>Куртка расстёгивается штатным Alt-click и имеет два небольших кармана.
+Разгрузка крепится к форме и даёт четыре кармана. Ножны вмещают один нож
+или полевой топорик, включая экспедиционное мачете; есть поясной вариант и аксессуар формы. На одной форме
+штатно поддерживается один аксессуар с хранилищем: для разгрузки вместе с ножнами
+используется поясной вариант. Мачете и оружие в этот гардероб не добавлены.
+Свойства предметов основаны на местных механизмах TG; внешность взята у НТ-эксплореров
+Sierra, кроме ножен: они используют спрайты ножен гладиуса TG и показывают рукоять вложенного клинка. Военная форма SolGov не входит в этот набор.</p>
+<h2 id="снаряжение-и-оружие">Снаряжение и оружие</h2>
+<ul>
+<li>Автомат <code>ExpeDrobe</code> (<code>/obj/machinery/vending/wardrobe/expedition_wardrobe</code>, бесплатно, запас на корпус из семи; ножен по 6 каждого вида — свои у главы в шкафчике): формы, ботинки, перчатки, куртки, разгрузки, ножны, шлем пилота и полевой набор — детекторы аномалий ×5, коллекторы ×2, мешочки болтов ×4, наборы для раскопок ×3.</li>
+<li>На корабле: ящики для образцов ×2, коллекторы ×2, мешочки болтов ×2. Детектор, коллектор и ящик для образцов печатаются с начала раунда (протолат, техфабы науки и карго).</li>
+<li>Шкафчики ролей (<code>/obj/structure/closet/secure_closet/expedition</code> и подтипы leader, pilot, medic, engineer) — только то, чего нет в стартовом комплекте и гардеробе: рация, газоанализатор, бинокль, маячки и вещи роли; у главы — парадное мачете и ножны.</li>
+<li>Шкафчик мачете (<code>/obj/structure/closet/secure_closet/expedition_blades</code>, доступ главы): 6 мачете на остальной корпус, глава выдаёт их сам.</li>
+<li>Шкаф антианомальной защиты (<code>/obj/structure/closet/l3closet/expedition</code>): биокостюм с рисунком Sierra.</li>
+<li>Огнестрела у корпуса нет; энергетическое оружие — линейка Exploreverse (Mk.I–III) в RND, на станции не стреляет.</li>
+<li>Хранилища MOD (<code>/obj/machinery/suit_storage_unit/expedition</code>, <code>/pilot</code>, <code>/medic</code>, <code>/engineer</code>, <code>/heavy</code>). Всё перечисленное на карту ставится вручную.</li>
+</ul></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/kysovich-rus/Primera/tree/e05c1a7f0eb5f449277654e01e8b76ff94011978">e05c1a7</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>

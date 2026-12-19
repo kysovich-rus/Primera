@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_bandastation/xenoarchaeology/ATTRIBUTION.md - BandaStation</title></head><body><header><a href="index.html">BandaStation</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Источники ксеноархеологии <aside>modular_bandastation/xenoarchaeology/ATTRIBUTION.md</aside> <a href="https://github.com/kysovich-rus/Primera/blob/e05c1a7f0eb5f449277654e01e8b76ff94011978/modular_bandastation/xenoarchaeology/ATTRIBUTION.md"><img src="git.png" width="16" height="16" title="modular_bandastation/xenoarchaeology/ATTRIBUTION.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Код и спрайты портированы из <a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a>
+(Jackriip и участники Voidcrew, коммит <code>cfde23a6397c667b73e73a680a503b425bf3a169</code>, AGPL-3.0).
+Voidcrew собрал их из NovaSector (порт TauCeti), Polaris и VOREStation; спрайты — под CC BY-SA 3.0.
+Источники состояний ниже указаны по комментариям донора в <code>artifact_appearance.dm</code> и <code>specimen_crate.dm</code>.</p>
+<h2 id=""><code>icons/artifacts.dmi</code></h2><table><thead><tr><th>Состояния</th><th>Источник</th></tr></thead><tbody>
+<tr><td><code>pylon</code>, <code>terminal</code>, <code>vents</code>, <code>growth</code>, <code>crystal_green</code>, <code>crystal_violet</code>, <code>crystal_blue</code> (+ <code>_active</code>)</td><td>NovaSector <code>5ce2bd2215c0</code>, <code>artifacts.dmi</code>, состояния 7–13</td></tr>
+<tr><td><code>torus</code>, <code>monolith</code>, <code>spire</code>, <code>idol</code>, <code>cradle</code>, <code>effigy</code>, <code>spindle</code> (+ <code>_active</code>)</td><td>Polaris <code>6cd19fe0dec6</code>, <code>xenoarchaeology.dmi</code>: <code>ano10</code>, <code>ano70</code>, <code>ano80</code>, <code>ano120</code>, <code>ano130</code>, <code>ano140</code>, <code>ano150</code></td></tr>
+<tr><td><code>shard</code></td><td>Aurora, <code>crystal_madness</code></td></tr>
+<tr><td><code>shard_active</code></td><td>нарисован для Voidcrew на основе <code>crystal_madness</code></td></tr>
+<tr><td><code>label_tag</code></td><td><a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a></td></tr>
+</tbody></table>
+<p>Донор сообщает, что состояния, восходящие к Goonstation (Nova <code>artifact_1</code>–<code>6</code>, Bay/Polaris
+<code>ano00</code>/<code>20</code>/<code>30</code>/<code>40</code>/<code>50</code>), не используются.</p>
+<h2 id=""><code>icons/specimen_crate.dmi</code></h2>
+<p>Перекраска ящика /tg/station (<code>icons/obj/storage/crates.dmi</code>, <code>crate</code>/<code>crateopen</code>) для Voidcrew;
+состояния <code>manifest</code> и <code>welded</code> скопированы из того же файла /tg/station.</p>
+<h2 id="раскопки">Раскопки (<code>icons/dig_*.dmi</code>, <code>icons/curios.dmi</code>)</h2>
+<p>Источники — по комментариям донора в <code>code/dig/</code>; где донор не указал первоисточник, ссылка на
+<a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a>.</p>
+<table><thead><tr><th>Файл / состояния</th><th>Источник</th></tr></thead><tbody>
+<tr><td><code>curios.dmi</code>: малые находки</td><td>Polaris <code>6cd19fe0dec6</code>, <code>icons/obj/xenoarchaeology.dmi</code></td></tr>
+<tr><td><code>curios.dmi</code>: <code>strange_rock_*</code></td><td>Polaris <code>6cd19fe0dec6</code>, <code>icons/obj/xenoarchaeology.dmi</code> <code>strange</code>, стадии отколов — Voidcrew</td></tr>
+<tr><td><code>dig_site.dmi</code>: <code>vein1</code>–<code>vein3</code></td><td>Baystation12 <code>excavation_overlays.dmi</code> <code>overlay_archaeo1</code>–<code>3</code>, перекрашены Voidcrew</td></tr>
+<tr><td><code>dig_site.dmi</code>: валуны, колышки, отвал, поле, метки</td><td><a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a></td></tr>
+<tr><td><code>dig_tools.dmi</code></td><td>NovaSector <code>5ce2bd2215c0</code>, <code>xenoarch_items.dmi</code> и <code>tools.dmi</code> (стабилизатор — <code>anoscanner_borg</code>)</td></tr>
+<tr><td><code>dig_machines.dmi</code></td><td>NovaSector <code>5ce2bd2215c0</code>, <code>machinery.dmi</code> (спектрометр), открытая панель — Voidcrew</td></tr>
+<tr><td><code>dig_finds.dmi</code></td><td>NovaSector <code>5ce2bd2215c0</code>, <code>artifacts.dmi</code> (кристалл ядра), перекрашен и с обмоткой — Voidcrew</td></tr>
+<tr><td><code>dig_scan.dmi</code></td><td><a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a></td></tr>
+</tbody></table>
+<h2 id="изучение">Изучение (<code>icons/study.dmi</code>)</h2>
+<p>NovaSector <code>5ce2bd2215c0</code>, <code>modular_nova/modules/xenoarchartifacts/icons/machinery.dmi</code> (через TauCetiClassic,
+CC BY-SA 3.0); состояния без питания, с открытой панелью и свечения отредактированы для
+<a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a>. Маркировщик и ленты — Voidcrew PR #506.
+Состояние <code>scanpad_map</code> объединяет исходные <code>scanpad_bottom</code> и <code>scanpad</code> для редактора карт.</p>
+<h2 id="использование">Использование (<code>icons/use.dmi</code>)</h2>
+<p>NovaSector <code>5ce2bd2215c0</code>, <code>machinery.dmi</code> (сборщик, <code>particles_battery</code>), CC BY-SA 3.0; маски купола и ядра
+батареи нарисованы для <a href="https://github.com/voidcrew/Voidcrew/pull/506">Voidcrew PR #506</a>. Луч сбора —
+обесцвеченный <code>drain_life</code> из /tg/station. Утилизатор — Voidcrew PR #506.</p>
+<h2 id="резонатор">Резонатор (<code>icons/resonator*.dmi</code>)</h2>
+<p>Оригинальные спрайты пояса с оборудованием: предмет, пояс на персонаже и обе руки.
+Нарисованы непосредственно в 32×32 для Primera, 2026-11-11; CC BY-SA 3.0.
+Свечение использует отдельные маски, окрашиваемые по виду энергии батареи.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/kysovich-rus/Primera/tree/e05c1a7f0eb5f449277654e01e8b76ff94011978">e05c1a7</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>

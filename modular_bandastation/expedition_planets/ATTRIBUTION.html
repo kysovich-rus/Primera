@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_bandastation/expedition_planets/ATTRIBUTION.md - BandaStation</title></head><body><header><a href="index.html">BandaStation</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Источники экспедиционных планет <aside>modular_bandastation/expedition_planets/ATTRIBUTION.md</aside> <a href="https://github.com/kysovich-rus/Primera/blob/e05c1a7f0eb5f449277654e01e8b76ff94011978/modular_bandastation/expedition_planets/ATTRIBUTION.md"><img src="git.png" width="16" height="16" title="modular_bandastation/expedition_planets/ATTRIBUTION.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Профили условий и планировки адаптированы из SierraBay/SierraBay12, коммит
+<code>8623b35f6943130998002e94cf001a9c6ccb3f4c</code>. Авторы — участники SierraBay и Baystation;
+индивидуальные вклады доступны в истории исходных файлов по ссылкам ниже.</p>
+<p><a href="https://github.com/SierraBay/SierraBay12/blob/8623b35f6943130998002e94cf001a9c6ccb3f4c/README.md#%D0%BB%D0%B8%D0%B7%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F">Политика лицензирования Sierra</a>:
+новый исходный код — AGPL v3, ресурсы — CC BY-SA 3.0, если не указано исключение.
+Лицензия включённого исходного кода не подменяется лицензией ресурсов.
+Полные тексты: <a href="../../LICENSE">AGPL v3</a>,
+<a href="../overmap/LICENSE-ASSETS-CC-BY-SA-3.0.txt">CC BY-SA 3.0</a>.</p>
+<h2 id="профили-планет">Профили планет</h2><table><thead><tr><th>Локальный профиль</th><th>Исходный профиль Sierra</th></tr></thead><tbody>
+<tr><td><code>code/barren.dm</code>, <code>code/planet_site.dm</code>, <code>code/planet_generator.dm</code></td><td><a href="https://github.com/SierraBay/SierraBay12/blob/8623b35f6943130998002e94cf001a9c6ccb3f4c/code/modules/overmap/exoplanets/planet_types/barren.dm">barren.dm</a></td></tr>
+<tr><td><code>code/frozen.dm</code></td><td><a href="https://github.com/SierraBay/SierraBay12/blob/8623b35f6943130998002e94cf001a9c6ccb3f4c/code/modules/overmap/exoplanets/planet_types/snow.dm">snow.dm</a></td></tr>
+<tr><td><code>code/arid.dm</code></td><td><a href="https://github.com/SierraBay/SierraBay12/blob/8623b35f6943130998002e94cf001a9c6ccb3f4c/code/modules/overmap/exoplanets/planet_types/desert.dm">desert.dm</a></td></tr>
+<tr><td><code>code/lush.dm</code></td><td><a href="https://github.com/SierraBay/SierraBay12/blob/8623b35f6943130998002e94cf001a9c6ccb3f4c/code/modules/overmap/exoplanets/planet_types/grass.dm">grass.dm</a></td></tr>
+</tbody></table>
+<p>Адаптированы условия среды и различия биомов. Исполнение использует штатные
+TG-типы, rust-g и местный генератор с резервированием площадок, руин и проходов;
+контроллеры планет, атмосферы и обработки Sierra целиком не переносились.
+Внешняя графика для профилей не добавлялась: грунт, руда, флора и существа
+используют существующие ресурсы сборки с их исходными лицензиями.</p>
+<h2 id="биомы-celadon">Биомы Celadon</h2>
+<p>Выбор биома по высоте, теплу и влажности, таблицы биомов, высота гор и плотности
+флоры и фауны адаптированы из генераторов планет CeladonSS13/Shiptest, коммит
+<code>4214796c7289b74779f10dd25df2d695c264aa8f</code> (исходный код — AGPL v3; авторы — участники
+Celadon, Shiptest и TG). Наполнение биомов заменено существующими TG-типами.</p>
+<table><thead><tr><th>Локальный файл</th><th>Генератор Celadon</th></tr></thead><tbody>
+<tr><td><code>code/barren.dm</code>, <code>code/planet_generator.dm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/code/datums/mapgen/planetary/moon_generator.dm">moon_generator.dm</a></td></tr>
+<tr><td><code>code/frozen.dm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/code/datums/mapgen/planetary/SnowGenerator.dm">SnowGenerator.dm</a></td></tr>
+<tr><td><code>code/arid.dm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/code/datums/mapgen/planetary/SandGenerator.dm">SandGenerator.dm</a></td></tr>
+<tr><td><code>code/lush.dm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/code/datums/mapgen/planetary/JungleGenerator.dm">JungleGenerator.dm</a></td></tr>
+<tr><td><code>code/lava.dm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/code/datums/mapgen/planetary/LavaGenerator.dm">LavaGenerator.dm</a></td></tr>
+</tbody></table>
+<p>Наземные руины указаны в <a href="../overmap_ruins/ATTRIBUTION.md">overmap_ruins/ATTRIBUTION.md</a>.</p>
+<h2 id="детали-рельефа-celadon">Детали рельефа Celadon</h2>
+<p>Мелкие шаблоны поверхности (greebles) из CeladonSS13/Shiptest, коммит
+<code>4214796c7289b74779f10dd25df2d695c264aa8f</code>; планировки CC BY-SA 3.0, авторы — участники
+Celadon, Shiptest, Whitesands и TG. Расстановка по планете — местный код генератора.</p>
+<table><thead><tr><th>Локальные файлы</th><th>Источник CeladonSS13/Shiptest</th></tr></thead><tbody>
+<tr><td><code>maps/features/celadon_moon_crater1.dmm</code> … <code>celadon_moon_crater6.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/moon_crater1.dmm">_maps/templates/greebles/moon_crater1.dmm</a> … <code>moon_crater6.dmm</code></td></tr>
+<tr><td><code>maps/features/celadon_jungle_1.dmm</code> … <code>celadon_jungle_29.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/jungle/greeble_jungle_1.dmm">_maps/templates/greebles/jungle/greeble_jungle_1.dmm</a> … <code>greeble_jungle_29.dmm</code></td></tr>
+<tr><td><code>maps/features/celadon_jungle_30.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/jungle/jungle_greeble_30.dmm">_maps/templates/greebles/jungle/jungle_greeble_30.dmm</a></td></tr>
+<tr><td><code>maps/features/celadon_jungle_anomaly_1.dmm</code> … <code>celadon_jungle_anomaly_12.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/jungle/greeble_jungle_anomaly_1.dmm">_maps/templates/greebles/jungle/greeble_jungle_anomaly_1.dmm</a> … <code>greeble_jungle_anomaly_12.dmm</code></td></tr>
+<tr><td><code>maps/features/celadon_junglecave_1.dmm</code> … <code>celadon_junglecave_10.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/jungle/greeble_junglecave_1.dmm">_maps/templates/greebles/jungle/greeble_junglecave_1.dmm</a> … <code>greeble_junglecave_10.dmm</code></td></tr>
+<tr><td><code>maps/features/celadon_sulfur_pool_1.dmm</code> … <code>celadon_sulfur_pool_19.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/whitesands/sulfur_pool_1.dmm">_maps/templates/greebles/whitesands/sulfur_pool_1.dmm</a> … <code>sulfur_pool_19.dmm</code></td></tr>
+<tr><td><code>maps/features/celadon_oasis_1.dmm</code></td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/_maps/templates/greebles/whitesands/oasis_1.dmm">_maps/templates/greebles/whitesands/oasis_1.dmm</a></td></tr>
+</tbody></table>
+<p>Природный грунт и скала стали заглушками, которые генератор заменяет грунтом и
+породой планеты. Аномалии Shiptest заменены неподвижными бессрочными аномалиями TG,
+источники радиации — декалями без излучения, оружие — ближайшими местными аналогами.
+Вода Whitesands несёт атмосферу пустынного профиля, а её случайные спавнеры сохраняют
+донорские шансы с местной флорой и фауной; пещерные медведи стали шахтёрскими волками.</p>
+<p>Исходные permalink, коммиты и контрольные суммы всех 78 деталей рельефа включены в
+<a href="../overmap/ASSETS.json">ASSETS.json</a> <code>overmap</code>. Указание авторства не означает
+одобрения этой адаптации исходными проектами.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/kysovich-rus/Primera/tree/e05c1a7f0eb5f449277654e01e8b76ff94011978">e05c1a7</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>

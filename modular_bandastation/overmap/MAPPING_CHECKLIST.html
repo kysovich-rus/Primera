@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_bandastation/overmap/MAPPING_CHECKLIST.md - BandaStation</title></head><body><header><a href="index.html">BandaStation</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Чек-лист мапперского корабля overmap <aside>modular_bandastation/overmap/MAPPING_CHECKLIST.md</aside> <a href="https://github.com/kysovich-rus/Primera/blob/e05c1a7f0eb5f449277654e01e8b76ff94011978/modular_bandastation/overmap/MAPPING_CHECKLIST.md"><img src="git.png" width="16" height="16" title="modular_bandastation/overmap/MAPPING_CHECKLIST.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Проверять фактическую карту вместе с текущим DM-кодом. Поле <code>ship_class</code> не заменяет геометрию, наличие машин не доказывает их питание или работу. Ниже разделены условия регистрации, стыковки и оснащение автономного судна.</p>
+<h2 id="корпус-и-класс">Корпус и класс</h2>
+<ul>
+<li>[ ] Один <code>/obj/docking_port/mobile/overmap_ship</code>, уникальный <code>shuttle_id</code>; старого обычного mobile-порта нет.</li>
+<li>[ ] При создании варианта из существующего шаттла его рабочие door/button IDs также уникальны: пульт нового корабля не управляет старым экземпляром.</li>
+<li>[ ] <code>area_type</code> указывает на собственный корень <code>/area/shuttle/overmap_ship/&lt;ship&gt;</code>. Все перевозимые клетки, оборудование и наружная обшивка принадлежат ему или подтипам.</li>
+<li>[ ] Внутренние отсеки разделены на осмысленные areas. Наружные площадки и сопла не объявлены герметичными помещениями; для них <code>monitored_compartment = FALSE</code>, при необходимости <code>vacuum_by_design</code>.</li>
+<li>[ ] S/M имеет одну палубу. Многопалубный template становится orbital-only capital и не годится для стандартной физической стыковки/посадки.</li>
+<li>[ ] Для <strong>M</strong>: <code>ship_class = &quot;medium&quot;</code>, фактический bbox вместе с соплами помещается в <strong>19×25</strong> с допустимым поворотом. Для S — 7×15. Размер проверяется по реальному hull, а не названию карты.</li>
+<li>[ ] Native <code>width/height/dwidth/dheight/dir</code> охватывают корпус; единственный mobile находится внутри допустимой сетки от <code>(1,1,1)</code>.</li>
+</ul>
+<p>Источники: <a href="code/mapping/orbital_ship_loading.dm">loader</a>, <a href="code/sector/sector.dm">регистрация</a>, <a href="code/docking/standard_dock.dm">размеры</a>, <a href="code/defines.dm">константы</a>, <a href="../space_combat/code/compartments.dm">контроль отсеков</a>.</p>
+<h2 id="стандартный-причал-и-посадка">Стандартный причал и посадка</h2>
+<p>Разметка и настройки контроллеров описаны в <a href="DOCKS_AND_HANGARS.md">гайде по докам и ангарам</a>.</p>
+<ul>
+<li>[ ] Минимум один <code>/obj/machinery/door/airlock/overmap_docking/ship</code>; <code>dir</code> направлен наружу. Обычный external airlock этот endpoint не заменяет.</li>
+<li>[ ] Hatch стоит на полу в docking layer корабля; клетка за ним — свободный пол собственного отсека. Перед ним — свободное пространство вне собственных areas.</li>
+<li>[ ] Есть реальный проход от hatch к экипажу и герметичная граница. Мебель, машины, окна и плотные объекты не перекрывают внутреннюю клетку/путь.</li>
+<li>[ ] Для выхода после посадки сохранён обычный наружный шлюз. Dedicated docking hatch открывается только через действующий gangway и не заменяет наземный выход.</li>
+<li>[ ] Питание и давление позволяют открыть трап; его наличие не создаёт воздух. После отстыковки корабль герметичен.</li>
+<li>[ ] Проверено именно открытие обоих endpoints, а не только появление пола трапа. У принимающего отсека достаточно воздуха: маленькая невентилируемая камера может потерять давление при заполнении прохода и попасть под штатную блокировку выравнивания.</li>
+<li>[ ] Если нужен старт у носителя, <code>initial_docking_site_id</code> совпадает с его <code>site_id</code>, класс и размеры совместимы. <code>starts_docked</code> в профиле не перезаписывает выбранный причал общим станционным.</li>
+</ul>
+<p>Источники: <a href="code/docking/standard_dock.dm">подбор hatch/площадки</a>, <a href="code/docking/standard_dock_gangway.dm">шлюзы, трап и давление</a>, <a href="CARRIERS.md">носители</a>.</p>
+<h3 id="направления-и-m-причал-cyberiad-overmap">Направления и M-причал Cyberiad Overmap</h3>
+<p>Секции стены образуют металлический отбойник. Его наружная кромка обращена к площадке. Направление <code>dir</code> корабельного шлюза указывает от корпуса к причалу. Осмотр секции или шлюза показывает направление в раунде.</p>
+<p><img src="docs/dock-wall.png" alt="Закрытые секции и проход к развёрнутому трапу" /></p>
+<p>Корабельный шлюз узнаётся по двум створкам со смотровым окном. Как у обычного шлюза, его створки всегда расходятся влево и вправо при любом направлении стыковки.</p>
+<p><img src="docs/ship-hatch.png" alt="Корабельный шлюз в закрытом и открытом виде рядом со станционной стеной" /></p>
+<p>После исследования <strong>«Строительство шаттлов»</strong> инженерный или научный протолат печатает монтажные комплекты. Для ремонта восстановите пол и примените <strong>монтажный комплект секции стыковочной стены</strong> к прежней клетке. Комплект выставит направление по разметке. При следующей стыковке док найдёт секцию автоматически. Для корабельного шлюза и при строительстве стены без разметки ставьте комплект со стороны герметичного помещения.</p>
+<p>Чтобы построить причал, нажмите <strong>«Подсветить на карте»</strong> на контроллере нужного класса. Зелёным отмечено место для корпуса, синим — полоса трапа, оранжевым — линия стены, красным — проблемные клетки. Подведите питание и воздух, выберите <strong>«Проверить площадку»</strong>, устраните замечания и нажмите <strong>«Зарегистрировать»</strong>.</p>
+<p>В <code>_maps/map_files/CyberiadOvermap/CyberiadOvermap.dmm</code>, исходный Z=2:</p>
+<table><thead><tr><th>Элемент</th><th>Координаты / направление</th></tr></thead><tbody>
+<tr><td>Контроллер M</td><td><code>(47,121,2)</code>, <code>WEST</code>, имя площадки «Кибериада прибытие М»</td></tr>
+<tr><td>25 секций стены</td><td><code>x23..47, y119</code>, каждая <code>SOUTH</code></td></tr>
+<tr><td>Вычисляемый угол площадки</td><td><code>(47,99,2)</code>, <code>WEST</code></td></tr>
+<tr><td>Площадка корпуса 19×25</td><td><code>x23..47, y99..117</code></td></tr>
+<tr><td>Полоса трапа</td><td><code>x23..47, y118</code>, свободный космос</td></tr>
+<tr><td>Проход за стеной</td><td><code>x23..47, y120</code></td></tr>
+</tbody></table>
+<p>Контроллер ставится в двух клетках за крайней секцией стены и направлен вдоль неё, а секции — поперёк, к площадке. Контроллер публикует причал с <code>site_id = &quot;cyberiad&quot;</code> при загрузке сектора. Этот ID указан в <code>overmap.station_id</code> обоих профилей Cyberiad Overmap. Стена, коридор и западный тамбур принадлежат area <code>entry</code>. Контроллеру и секциям нужно её действующее питание.</p>
+<h3 id="ангарная-площадка-s-m">Ангарная площадка S/M</h3>
+<ul>
+<li>Подготовьте свободный пол 19×25 на верхнем уровне связанной группы палуб. Если у станции или носителя одна палуба, она считается верхней.</li>
+<li>Оставьте доступ к площадке по полу и пользуйтесь обычными наружными шлюзами корабля. Для ангара достаточно площадки. Герметичный трап здесь не разворачивается.</li>
+<li>После исследования <strong>«Строительство шаттлов»</strong> изготовьте плату контроллера ангара. Соберите и запитайте контроллер рядом с краем площадки, поверните его по разметке и выберите <strong>«Проверить площадку» → «Зарегистрировать причал»</strong>. Площадка станет доступна через ЦУП.</li>
+<li>Для готового ангара поставьте <code>/obj/machinery/computer/overmap_dock_controller/hangar</code> рядом с краем площадки. Задайте уникальный <code>site_id</code> и видимое <code>dock_name</code>. При <code>dir = NORTH</code> контроллер расположен в <code>(19,0)</code> относительно юго-западного угла площадки. На носителе поставьте его в собственной области палубы.</li>
+</ul>
+<h2 id="управление-движение-и-переходы">Управление, движение и переходы</h2>
+<ul>
+<li>[ ] Helm <code>/obj/machinery/computer/overmap_navigation</code> внутри собственного hull. Старые shuttle-console/camera-docker не используются как управление overmap.</li>
+<li>[ ] Исправные собранные engines зарегистрированы на корабле; после включения есть тяга и торможение. Для обычных propulsion топливные трубы не требуются.</li>
+<li>[ ] Для plasma/tritium engines реально собраны их heater/converter, питание, правильный газ/слой труб и свободный выхлоп. Один новый typepath сопла работоспособности не даёт.</li>
+<li>[ ] Для межсекторных рейсов есть <code>/obj/machinery/overmap_bluespace_drive</code> с ненулевым <code>charges</code> и <code>/obj/machinery/computer/overmap_bluespace</code>. Привод исправен, запитан и находится внутри hull.</li>
+<li>[ ] Учтён запас переходов: обычное ядро даёт 2, ёмкость привода 4. Начальный заряд задаётся осознанно.</li>
+<li>[ ] Сенсоры доступны через helm и navigation. Отдельной обязательной sensor machine нет.</li>
+</ul>
+<p>Construction ship core нужен построенному игроками корпусу; заранее подготовленному template он не требуется. Fusion reactor, afterburner, ЦУП носителя и его dock controller не являются обязательным оснащением M-гостя.</p>
+<p>Источники: <a href="code/navigation/console.dm">helm</a>, <a href="code/navigation/navigation.dm">тяга</a>, <a href="code/engineering/propulsion.dm">двигатели</a>, <a href="code/navigation/bluespace.dm">bluespace</a>, <a href="code/navigation/terminals.dm">терминалы</a>, <a href="code/ships/ship_core.dm">постройка</a>.</p>
+<h2 id="автономное-оснащение">Автономное оснащение</h2>
+<ul>
+<li>[ ] <strong>Электрика:</strong> интерьеры осознанно имеют <code>requires_power = TRUE</code>; у каждого powered area есть APC, а у APC — реально подключённый node cable.</li>
+<li>[ ] Генерация, запас энергии и распределение соединены правильно. SMES имеет входной terminal с нужным направлением и выходную сеть; вход/выход не закорочены одной сеткой.</li>
+<li>[ ] Начальный заряд, топливо, закрепление и режим генератора определены. Обычный PACMAN по умолчанию пуст, выключен и не закреплён.</li>
+<li>[ ] Доступны запас топлива, ремонтные инструменты, кабели и материалы. Отказ питания действительно влияет на оборудование, а бесплатная наружная area не маскирует blackout.</li>
+<li>[ ] <strong>Атмос:</strong> внутренние помещения стартуют с пригодной атмосферой; supply и scrubber/discharge — разные правильные сети. Vent/scrubber ориентированы, запитаны и физически подключены.</li>
+<li>[ ] Есть резерв дыхательной смеси и место для отходящих газов; переносной oxygen dispenser не выдается за жизнеобеспечение. Air alarms/датчики соответствуют areas.</li>
+<li>[ ] Источник подключён при загрузке. Переносной canister рядом с connector не подключается сам; у stationary tank проверены открытый порт и направление. Пустой сборник не заполнен газом, соседние stationary tanks не сливают запас и отходы.</li>
+<li>[ ] <strong>Идентификация:</strong> транспондер имеет <code>callsign</code> и <code>registration_faction</code> на своей circuitboard. Одних varedit на console недостаточно; исправная консоль закреплена, включена и запитана.</li>
+<li>[ ] <strong>Связь:</strong> ship all-in-one telecomms и пригодные для экипажа радио/гарнитуры; holopad по роли.</li>
+<li>[ ] <strong>Доступ:</strong> экипаж может попасть к helm, приводу, генерации, APC и аварийному выходу. Политика доступа согласована с ролью/фракцией судна.</li>
+<li>[ ] <strong>Экипаж:</strong> сиденья/ремни, медпомощь, огнетушитель, EVA/аварийный O₂ и ремонтный запас соответствуют назначению. Проходы и обслуживание оборудования доступны.</li>
+</ul>
+<p>Это требования к полноценному автономному судну. Loader допускает unmetered areas без генератора, однако такой обход не доказывает готовую электрику.</p>
+<p>Источники: <a href="code/docking/docking_port.dm">power contract</a>, <a href="code/sensors/transponder.dm">транспондер/платы</a>, <a href="code/sensors/comms.dm">связь</a>, <a href="../overmap_ships/code/pocketrocket.dm">питание на примере Pocket Rocket</a>.</p>
+<h2 id="орудие-главного-калибра">Орудие главного калибра</h2>
+<p>Выделите прямую полосу из восьми клеток на одной палубе. Расставьте детали от внутреннего отсека к космосу и задайте каждой одинаковый <code>dir</code>, в сторону выстрела.</p>
+<table><thead><tr><th>Клетка</th><th>Деталь</th><th>Тип</th></tr></thead><tbody>
+<tr><td>1</td><td>Приёмная площадка</td><td><code>/obj/machinery/overmap_artillery_tray</code></td></tr>
+<tr><td>2</td><td>Напольный боеприпасный лифт</td><td><code>/obj/machinery/overmap_autocannon_loader/capital</code></td></tr>
+<tr><td>3</td><td>Стена корпуса</td><td><code>/turf/closed/wall</code> или подтип</td></tr>
+<tr><td>4</td><td>Казённик на наружной стороне стены</td><td><code>/obj/machinery/overmap_autocannon/heavy/capital</code></td></tr>
+<tr><td>5</td><td>Люлька</td><td><code>/obj/structure/overmap_autocannon_barrel/capital</code></td></tr>
+<tr><td>6</td><td>Кожух</td><td><code>/obj/structure/overmap_autocannon_barrel/capital/jacket</code></td></tr>
+<tr><td>7</td><td>Передняя часть ствола</td><td><code>/obj/structure/overmap_autocannon_barrel/capital/chase</code></td></tr>
+<tr><td>8</td><td>Дульная секция</td><td><code>/obj/structure/overmap_autocannon_barrel/capital/muzzle</code></td></tr>
+</tbody></table>
+<p>Все восемь клеток входят в область и границы одного корабля. Площадка и механизм стоят во внутреннем отсеке. Сразу за дульной секцией оставьте свободную клетку космоса. Разместите боезапас <code>/obj/structure/overmap_artillery_shell</code> на доступной палубе, а для наведения используйте штатную <code>/obj/machinery/computer/overmap_weapon_console</code>.</p>
+<p>Для проверки возьмите снаряд на буксир и щёлкните по соседней площадке пустой рукой. Створки лифта разойдутся, ролики переведут снаряд на платформу, и он опустится под палубу. Когда створки сомкнутся, через две секунды от начала цикла, пустой казённик получит один заряд. Наведите орудие по консоли на точку в пределах 520 м и 15° от оси. При выстреле у дульного среза вспыхивает факел, ствол резко откатывается в неподвижную люльку и плавно возвращается в исходное положение. Приглушённый звук слышен на палубах стреляющего корабля.</p>
+<p>Один снаряд наносит 660 единиц прямого урона. Полный перехват расходует 960 кДж щита. На незащищённой палубе в радиусе двух тайлов от попадания действует максимальная степень взрыва, до четырёх тайлов — тяжёлая, до шести — лёгкая. Волна действует и по диагонали. Неполный перехват уменьшает радиусы пропорционально остаточной силе удара. Если щит поглотил больше половины удара, снаряд наносит только остаточный прямой урон.</p>
+<h2 id="загрузка-и-приёмка">Загрузка и приёмка</h2>
+<ul>
+<li>[ ] DM definitions включены в действующую <code>.dme</code>-цепочку; карта доступна loader/lazy menu или явно добавлена в нужный fleet.</li>
+<li>[ ] Нет двойной загрузки через старый <code>roundstart_template</code> и overmap fleet. Старые <code>argos_home</code>/<code>argos_trurl</code> не выдаются за <code>site_id</code> стандартного M-причала.</li>
+<li>[ ] Maplint и статические bounds/type/area проверки проходят; просмотрены общий вид, помещения, power/atmos/areas и diff.</li>
+<li>[ ] Штатная сборка проходит. Успех compile не объявляется игровым тестом.</li>
+<li>[ ] В игре проверены загрузка одного экземпляра, доступ, питание, воздух, тяга/торможение, связь/транспондер, scan, M docking/отстыковка, обычный выход после посадки, bluespace и возвращение.</li>
+<li>[ ] Отдельно проверены blackout/восстановление, закрытие всех наружных шлюзов и доступность ремонта. Сохраняется оборудование и правильная принадлежность areas после переноса.</li>
+</ul>
+<p>Существующие регрессии: <code>overmap_standard_dock</code>, <code>overmap_carrier</code>, <code>overmap_power</code>, <code>overmap_docking</code>, <code>overmap_passage</code>, <code>overmap_surface_dock</code>, <code>overmap_ship_docking</code> в <code>code/modules/unit_tests/</code>. Проверка конкретного оснащённого судна дополняет общую механику; статический PNG не исполняет <code>Initialize()</code>.</p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/kysovich-rus/Primera/tree/e05c1a7f0eb5f449277654e01e8b76ff94011978">e05c1a7</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>

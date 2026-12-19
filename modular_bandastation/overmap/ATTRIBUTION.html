@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="dmdoc.css"><title>modular_bandastation/overmap/ATTRIBUTION.md - BandaStation</title></head><body><header><a href="index.html">BandaStation</a> - <a href="index.html#modules">Modules</a> - <a href="index.html#types">Types</a></header><main><h1>Источники космической овермапы <aside>modular_bandastation/overmap/ATTRIBUTION.md</aside> <a href="https://github.com/kysovich-rus/Primera/blob/e05c1a7f0eb5f449277654e01e8b76ff94011978/modular_bandastation/overmap/ATTRIBUTION.md"><img src="git.png" width="16" height="16" title="modular_bandastation/overmap/ATTRIBUTION.md"></a></h1><table class="summary" cellspacing="0"><tr><td colspan="2"><p>Атрибуция новых материалов <code>overmap</code>. Общая навигация указана в
+<a href="CORE_ATTRIBUTION.md">CORE_ATTRIBUTION.md</a>, биомы — в
+<a href="../expedition_planets/ATTRIBUTION.md">expedition_planets/ATTRIBUTION.md</a>, корабли — в
+<a href="../overmap_ships/ATTRIBUTION.md">overmap_ships/ATTRIBUTION.md</a>, руины — в
+<a href="../overmap_ruins/ATTRIBUTION.md">overmap_ruins/ATTRIBUTION.md</a>.</p>
+<h2 id="корабельные-пульты">Корабельные пульты</h2>
+<p><a href="docs/ship-navigation.png">Навигация</a>, <a href="docs/ship-consoles.png">обзор бортовых пультов</a>
+и <a href="docs/ship-dispatch.png">терминал вызова кораблей</a> сняты в предпросмотре TGUI на тестовых данных.
+На втором снимке показаны планетарная разведка, распределитель питания, маршевые двигатели
+и контроллер причала. На третьем — заказ грузового челнока за счёт отдела снабжения.
+Авторы интерфейсов — участники BandaStation и TGUI. <a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Лицензия снимков CC BY-SA 3.0</a>.</p>
+<h2 id="такси-комета">Такси «Комета»</h2>
+<p>Для BandaStation с нуля нарисованы пиксельные спрайты 32×32. В атласы DMI их упаковал скрипт на JavaScript. <a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Лицензия CC BY-SA 3.0</a></p>
+<ul>
+<li>Китель и фуражка водителя, комбинезон бортинженера. <a href="icons/comet_clothing.dmi">Предметы</a> · <a href="icons/comet_clothing_worn.dmi">На персонаже</a> · <a href="icons/comet_clothing_lefthand.dmi">В левой руке</a> · <a href="icons/comet_clothing_righthand.dmi">В правой руке</a>. Для посадки одежды и положения рук сверены координаты <a href="../../icons/mob/clothing/under">штатной формы</a> и <a href="icons/diner_clothing_lefthand.dmi">экипировки закусочной</a>.</li>
+<li><a href="icons/comet_id.dmi">Служебные ID-карты</a>. Два корпуса, подпись, маски цвета и значки руля и гаечного ключа. Размещение слоёв совместимо со <a href="../../icons/obj/card.dmi">штатными ID</a>.</li>
+</ul>
+<p><a href="docs/comet-ship.png">Снимок корабля</a> сделан игровой камерой при полном освещении. <a href="../overmap_ships/ATTRIBUTION.md#%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%B0%D0%BA%D1%81%D0%B8-%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D0%B0">Планировка и оформление корпуса</a> основаны на Pocket Rocket. Для <a href="docs/comet-crew.png">превью формы и карт</a> использованы игровые облики двух персонажей со штатным снаряжением. <a href="docs/comet-pda.png">Экраны пассажира и экипажа</a> сняты в TGUI-preview на тестовых данных. Векторная эмблема в <a href="../../tgui/packages/tgui/interfaces/NtosCometTaxi.tsx">приложении</a> повторяет мотив звезды с хвостом на борту такси.</p>
+<h2 id="командный-планшет">Командный планшет</h2>
+<p><a href="icons/command_tablet.dmi"><code>icons/command_tablet.dmi</code></a> — оригинальные спрайты
+32×32 для обычного и заблокированного планшета, отрисованные с помощью Python и Pillow.
+Пропорции и отделка ориентированы на штатные <a href="../../icons/map_icons/items/pda.dmi">КПК</a>
+и <a href="icons/cruise_controller.dmi">контроллер крейсерской тяги</a>. Все пиксели нарисованы
+с нуля. <a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Лицензия CC BY-SA 3.0</a></p>
+<h2 id="символика-торговых-узлов">Символика торговых узлов</h2>
+<p>Плакаты, флаги, выставочные штандарты, настенные знаки и наклейки собраны в <code>icons/trade_insignia.dmi</code>, напольные рисунки — в <code>icons/trade_floor_logos.dmi</code>, варианты для рук — в <code>icons/trade_standards_lefthand.dmi</code> и <code>icons/trade_standards_righthand.dmi</code>. Адаптация для BandaStation. <a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Лицензия CC BY-SA 3.0</a></p>
+<ul>
+<li>Государственные эмблемы перенесены в пиксельную сетку по пяти SVG, добавленным Icy-beep в Primera. Цвета и контраст адаптированы для ткани, эмали и напольной краски. <a href="../../tgui/packages/tgui/styles/assets/ATTRIBUTIONS.md">Исходники и атрибуция Primera</a></li>
+<li>Марки Interdyne и Donk Co. воспроизводят заводскую графику грузовых контейнеров EOBGames и участников /tg/station. Монограмма WitherVit выполнена для этой серии по названию компании из лора Вольных Секторов. <a href="https://github.com/tgstation/tgstation/pull/87995">Контейнеры /tg/station</a> · <a href="TRADE_HUBS_REVIEW.md">Поставщики Primera</a></li>
+<li>Золотая розетка Каравана взята со знамени ниан roarbark. Штандарты ТСФ, скреллов и ниан в руках используют готовые кадры BandaStation. Основа древка и поз для остальных штандартов адаптирована из тех же наборов. Табличка с мотыльком нарисована для причалов Зувийена. <a href="https://github.com/ParadiseSS13/Paradise/pull/17533">Знамя ниан в Paradise</a> · <a href="https://github.com/ParadiseSS13/Paradise/commit/dae3e2d5e8">Флаг скреллов ZomgPonies</a> · <a href="../../modular_bandastation/objects/code/items/banners.dm">Штандарты BandaStation</a></li>
+<li>Анимация разворачивания плаката сохранена из состояния <code>poster_being_set</code> участников /tg/station. В <a href="docs/trade-insignia.png">каталоге для мапперов</a> спрайты показаны на штатной железной плитке и стене /tg/station. <a href="../../icons/obj/poster.dmi">Атлас плакатов</a> · <a href="../../icons/turf/floors.dmi">Напольные плитки</a> · <a href="../../icons/turf/walls/wall.dmi">Стена</a></li>
+</ul>
+<h2 id="закусочная-хряк-форсаж">Закусочная «Хряк Форсаж»</h2>
+<p>Графика закусочной и её игровые иллюстрации распространяются по CC BY-SA 3.0. Исходные спрайты принадлежат участникам /tg/station, BandaStation и Primera. <a href="../../README.md#license">Лицензия графики сборки</a> · <a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Текст CC BY-SA 3.0</a></p>
+<ul>
+<li><strong>Вывеска</strong> (<code>icons/diner_billboard.dmi</code>). Рама и опоры взяты из состояния <code>overlay</code>. Исходный спрайт билборда нарисовал MMMiracles, в /tg/station его добавил EOBGames. Компоновка строки меню восходит к вывеске All-American Diner из руины Singul0. Для «Хряк Форсаж» заново нарисованы хряк, облачко и пиксельные буквы. <a href="../../icons/obj/fluff/billboard.dmi">Исходный щит</a> · <a href="https://github.com/tgstation/tgstation/pull/63865">Poster Pack, EOBGames</a> · <a href="https://github.com/tgstation/tgstation/pull/74460">The All-American Diner, Singul0</a></li>
+<li><strong>Эмблема.</strong> Визуальными ориентирами послужили два эмодзи Twemoji от Twitter и участников проекта, показанные в Discord. Оригинальная графика Twemoji распространяется по CC BY 4.0. Для игровых спрайтов нарисованы собственные пиксельные варианты мотива. <a href="https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f416.svg">Pig</a> · <a href="https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4a8.svg">Dashing Away</a> · <a href="https://github.com/twitter/twemoji/blob/v14.0.2/LICENSE-GRAPHICS">Лицензия графики Twemoji</a></li>
+<li><strong>Пропуска</strong> (<code>icons/diner_id.dmi</code>). Основа карты, эмблема и пять должностных значков нарисованы для закусочной. Маски <code>department</code> и <code>subdepartment</code> сохранены из штатного атласа. <a href="../../icons/obj/card.dmi">Исходные ID-карты</a></li>
+<li><strong>Форма</strong> (<code>icons/diner_clothing.dmi</code>, <code>diner_clothing_worn.dmi</code>, <code>diner_clothing_lefthand.dmi</code>, <code>diner_clothing_righthand.dmi</code>). Фасоны взяты из атласов <code>under/suits</code>, <code>under/shorts_pants_shirts</code>, <code>under/misc</code>, <code>under/civilian</code>, <code>suits/jacket</code> и <code>head/utility</code>. Для спрайтов предметов, надетой формы и одежды в руках изменены цвета и детали кроя, добавлены фирменные нашивки. <a href="../../icons/obj/clothing">Предметы</a> · <a href="../../icons/mob/clothing">Надетая одежда</a> · <a href="../../icons/mob/inhands/clothing">Одежда в руках</a></li>
+<li><strong>Гермокомплекты</strong> (<code>icons/diner_enviro_items.dmi</code>, <code>diner_enviro_worn.dmi</code>, <code>diner_enviro_lefthand.dmi</code>, <code>diner_enviro_righthand.dmi</code>). Пять расцветок и нашивки нанесены на штатные гермокомбинезоны. Шлем, забрало, фонарь и кадры для рук адаптированы из той же серии. <a href="../../icons/mob/clothing/under/plasmaman.dmi">Комбинезоны</a> · <a href="../../icons/mob/clothing/head/plasmaman_head.dmi">Шлемы</a> · <a href="../../icons/obj/clothing">Предметы</a> · <a href="../../icons/mob/inhands/clothing">Кадры для рук</a></li>
+</ul>
+<p>Вывеска показана на карте закусочной. Изображения пяти сотрудников собраны из игровых обликов с перечисленными выше спрайтами и штатным снаряжением. <a href="docs/diner-billboard.png">Вывеска на карте</a> · <a href="docs/diner-crew.png">Экипировка сотрудников</a></p>
+<h2 id="космический-глист">Космический глист</h2>
+<p>Исходный рисунок глиста создан для BandaStation генератором изображений OpenAI.
+Для игры подготовлены палитра и восемь кадров движения размером 96×192 пикселя.
+Лицензия CC BY-SA 3.0. <a href="icons/space_worm.dmi">Спрайт глиста</a></p>
+<p>Спрайты мяса (<code>worm_meat</code>) и кислотной железы (<code>acid_gland</code>) нарисованы для BandaStation в палитре самого глиста. Референсы масштаба и формы взяты из билда — мясо голиафа (<code>goliathmeat</code> из <code>icons/obj/food/meat.dmi</code>) и кислотная железа ксеноморфа (<code>acid</code> из <code>icons/obj/medical/organs/organs.dmi</code>). Лицензия CC BY-SA 3.0. <a href="icons/space_worm_loot.dmi">Спрайты добычи</a></p>
+<h2 id="посадка-и-взлёт-на-планетах">Посадка и взлёт на планетах</h2>
+<p>Виды с борта и с поверхности, анимации, спрайты и звуковые эффекты взяты из Voidcrew. Автор Jackriip и участники Voidcrew. Код адаптирован под навигацию, освещение, профили планет и перемещение шаттлов Primera по AGPL-3.0. Файлы DMI и OGG перенесены без изменений по CC BY-SA 3.0. Пути и контрольные суммы указаны в <code>ASSETS.json</code>. <a href="https://github.com/voidcrew/Voidcrew/pull/588">Voidcrew PR #588</a> · <a href="https://github.com/voidcrew/Voidcrew/blob/5e0a0d9dbfb307bed03c95301e80f53d3336f8b4/README.md#license">Лицензия исходной ревизии</a>.</p>
+<h2 id="маневровые-двигатели">Маневровые двигатели</h2>
+<p>Оригинальная панель для BandaStation в <code>icons/ship_thruster.dmi</code>.
+Для прямых направлений исходные северные спрайты повёрнуты без перерисовки. Диагональные крепления используют северный или южный кадр.
+Лицензия CC BY-SA 3.0.</p>
+<h2 id="контроллер-крейсерской-тяги">Контроллер крейсерской тяги</h2>
+<p>Оригинальный спрайт настенного терминала BandaStation в <code>icons/cruise_controller.dmi</code>. Лицензия CC BY-SA 3.0.</p>
+<h2 id="лицензии-и-авторы">Лицензии и авторы</h2>
+<p>Исходный код и адаптации используют GNU AGPL v3; полный текст уже находится в
+корневом <a href="../../LICENSE">LICENSE</a>. Исторические GPL-компоненты сохраняют условия
+источника. Для планировок и графики сохраняется CC BY-SA 3.0; включённый исходный
+код сохраняет лицензию кода донора. Исключения отдельных ресурсов не отменяются.</p>
+<table><thead><tr><th>Источник и авторы</th><th>Версия и лицензионная политика</th></tr></thead><tbody>
+<tr><td>SierraBay/SierraBay12, участники SierraBay и Baystation</td><td><a href="https://github.com/SierraBay/SierraBay12/blob/8623b35f6943130998002e94cf001a9c6ccb3f4c/README.md#%D0%BB%D0%B8%D0%B7%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F">8623b35f6943130998002e94cf001a9c6ccb3f4c</a></td></tr>
+<tr><td>Void-Crew/Voidcrew-LRP, участники Voidcrew, Shiptest, Whitesands и TG</td><td><a href="https://github.com/Void-Crew/Voidcrew-LRP/blob/66c552922bf2a28963c2a8f5d89993623a141a1f/README.md#license">66c552922bf2a28963c2a8f5d89993623a141a1f</a></td></tr>
+<tr><td>CeladonSS13/Shiptest, участники Celadon, Shiptest, Whitesands и TG</td><td><a href="https://github.com/CeladonSS13/Shiptest/blob/4214796c7289b74779f10dd25df2d695c264aa8f/README.md">4214796c7289b74779f10dd25df2d695c264aa8f</a></td></tr>
+<tr><td>Baystation12/Baystation12, участники Baystation</td><td><a href="https://github.com/Baystation12/Baystation12/blob/a50f180528a54d72f08ddad2f49a8c994fd24185/README.md#license">a50f180528a54d72f08ddad2f49a8c994fd24185</a></td></tr>
+<tr><td>ParadiseSS13/Paradise, участники Paradise</td><td><a href="https://github.com/ParadiseSS13/Paradise/blob/8e4ad940e497f64443c3fc635a09840a8fa7a1d2/README.md#licenses">8e4ad940e497f64443c3fc635a09840a8fa7a1d2</a></td></tr>
+<tr><td>TG, BandaStation и Primera contributors</td><td><a href="https://github.com/SpaceStation220/Primera/blob/65a9bd040b816783f0b6c24ba1e84ee7aab48456/README.md#license">65a9bd040b816783f0b6c24ba1e84ee7aab48456</a></td></tr>
+</tbody></table>
+<p><a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Полный текст CC BY-SA 3.0</a>,
+<a href="https://creativecommons.org/licenses/by-sa/3.0/">официальная страница лицензии</a>.
+Указание авторства не означает одобрения этой адаптации исходными проектами.</p>
+<h2 id="патрульный-эсминец-нт">Патрульный эсминец НТ</h2>
+<p>Пиктограммы отсеков эсминца и реакторной шаттла «Шершень» нарисованы для редактора карт BandaStation. Авторы — участники BandaStation, лицензия CC BY-SA 3.0. <a href="icons/nt_patrol_areas.dmi">Атлас пиктограмм</a></p>
+<p>Значок заместителя в SecHUD нарисован для BandaStation на основе рамки ОБР участников TG и BandaStation. Лицензия CC BY-SA 3.0. <a href="../../icons/mob/huds/hud.dmi">Атлас SecHUD</a></p>
+<h2 id="настенные-шкафчики">Настенные шкафчики</h2>
+<p>Код и спрайты из <a href="https://github.com/voidcrew/Voidcrew/pull/469">Voidcrew #469</a>
+от Aliceee2ch и участников Voidcrew. <a href="https://github.com/voidcrew/Voidcrew/blob/779fd6d0889cc6e372b4a3355f9c385ea51de6da/voidcrew/modules/storage/wall_locker.dm">Код</a>
+адаптирован под крепления и шкафы BandaStation, лицензия GNU AGPL v3.
+Графика <code>icons/wallcloset.dmi</code> сохраняет CC BY-SA 3.0. Для вариантов атмосферного
+техника, ботаника и уборщика добавлены состояния корпуса из существующих кадров,
+чтобы использовать нарисованные для них открытые и закрытые двери. Пожарный шкафчик
+(<code>fire</code>, <code>fire_open</code>, <code>fire_back</code>, <code>fire_door</code>) — аварийные кадры, перекрашенные
+в красный, со снятым с двери значком кислорода.</p>
+<h2 id="орбитальные-планеты-экспедиции">Орбитальные планеты экспедиции</h2>
+<p><code>icons/planets.dmi</code>: пять слоёв 480×480, адаптированных непосредственно из пикселей
+<code>icons/effects/parallax.dmi</code> участников TG, BandaStation и Primera
+(<a href="https://github.com/SpaceStation220/Primera/blob/84ad68cbd1f99c5021af540407d1de5389651f6d/icons/effects/parallax.dmi">исходник</a>).
+Адаптация StationTrauma, 2026-11-06; арт-дирекция Junkkky. Лицензия — CC BY-SA 3.0.
+Ледяная планета сохраняет штатный кадр <code>icemoon</code> без изменений. Каменистая,
+пустынная и зелёная используют его пиксельные узоры с изменёнными палитрами,
+кратерами и материками. Лавовая сохраняет рисунок штатного <code>planet</code> без луны
+и обломков; перекрытые ими участки восстановлены, палитра очищена до пяти цветов.
+Масштабирование и реалистичное текстурирование не применялись. Исходный DMI
+не изменён; его звёзды, туманности и астероиды используются как прежде.</p>
+<h2 id="термоядерное-ядро-raven">Термоядерное ядро Raven</h2>
+<p><code>icons/fusion_core.dmi</code>: нативная пиксельная отрисовка 96×96 для StationTrauma,
+2026-11-06, по предметным референсам и арт-дирекции Junkkky. Образец палитры и
+манеры отрисовки — существующий <code>icons/obj/machines/cannon.dmi</code>, авторы TG и
+BandaStation. Корпус неподвижен; анимируются только энергия и аварийные лампы.
+Отдельные маски используются для emissive. Лицензия нового ресурса — CC BY-SA 3.0.
+Фотографии-референсы в ресурс не копировались.</p>
+<p>Звуки ядра переиспользуют существующие ресурсы сборки:
+<code>sound/machines/hypertorus/loops/hypertorus_nominal.ogg</code> и
+<code>sound/machines/sm/loops/{calm_start,calm_end,delamming}.ogg</code>.
+Их исходные авторство и лицензии сохраняются; новых аудиофайлов не добавлено.</p>
+<h2 id="компактное-каталитическое-ядро">Компактное каталитическое ядро</h2>
+<p><code>icons/compact_core.dmi</code> собран из
+<a href="https://github.com/Baystation12/Baystation12/blob/a50f180528a54d72f08ddad2f49a8c994fd24185/icons/obj/machines/research/suspension_generator.dmi"><code>icons/obj/machines/research/suspension_generator.dmi</code></a>
+участников Baystation12, коммит <code>a50f180528a54d72f08ddad2f49a8c994fd24185</code>, лицензия CC BY-SA 3.0.
+Корпус машины не изменён. Состояния переименованы под режимы ядра: покой из <code>suspension_wrenched</code>
+(бирюзовый эмиттер перекрашен в тусклый фиолетовый),
+открытая панель — он же с наложенным <code>suspension_panel</code>, рабочие режимы — пять кадров <code>suspension_on</code>
+с перекрашенным свечением поля (фиолетовое, бледное, яркое, красное) и своими задержками кадров.
+Маски <code>*_glow</code> для emissive содержат только свечение поля. Звуки ядра — существующие звуки
+термоядерного ядра сборки.</p>
+<h2 id="корабельное-реле-дроидов">Корабельное реле дроидов</h2>
+<p><a href="icons/droid_relay.dmi"><code>icons/droid_relay.dmi</code></a> и
+<a href="icons/droid_relay_actions.dmi"><code>icons/droid_relay_actions.dmi</code></a> — оригинальная
+пиксельная графика 32×32, отрисованная для этой интеграции 2026-11-18.
+Для масштаба и манеры отрисовки использовались штатные
+<a href="../../icons/mob/simple/hivebot.dmi"><code>hivebot.dmi</code></a>,
+<a href="../../icons/mob/silicon/robots.dmi"><code>robots.dmi</code></a>,
+<a href="../../icons/obj/machines/hivebot_fabricator.dmi"><code>hivebot_fabricator.dmi</code></a>,
+<a href="../../icons/obj/machines/computer.dmi"><code>computer.dmi</code></a> и
+<a href="../../icons/mob/actions/backgrounds.dmi"><code>backgrounds.dmi</code></a> участников TG,
+BandaStation и Primera, а также <a href="icons/compact_core.dmi">спрайт компактного ядра</a>
+на основе работы участников Baystation12. Все кадры реле отрисованы с нуля.
+Лицензия новых ресурсов — CC BY-SA 3.0.</p>
+<p><a href="icons/relay_logistics.dmi"><code>icons/relay_logistics.dmi</code></a> — оригинальные кадры
+силоса, труб и соединительных муфт 32×32, 2026-11-20, CC BY-SA 3.0. Для формы силоса
+использован штатный <a href="../../icons/obj/machines/ore_silo.dmi"><code>ore_silo.dmi</code></a>,
+для палитры и отделки — спрайты оборудования «Дозора».</p>
+<h2 id="космические-локации">Космические локации</h2><table><thead><tr><th>Локальный файл</th><th>Источник</th></tr></thead><tbody>
+<tr><td><code>maps/asteroid_field.dmm</code></td><td>Собственная планировка StationTrauma на штатных ресурсах сборки</td></tr>
+<tr><td><code>maps/drift_cargo.dmm</code></td><td>Собственная планировка StationTrauma на штатных ресурсах сборки</td></tr>
+</tbody></table>
+<p><code>asteroid_field.dmm</code> и <code>drift_cargo.dmm</code> созданы для этой интеграции на штатных
+ресурсах. Существующие TG-руины подключаются по исходным шаблонам без копирования
+графики и изменения их лицензий.</p>
+<p><a href="ASSETS.json">ASSETS.json</a> перечисляет неаудиоресурсы экспедиции: две карты локаций,
+семь карт аванпостов, тестовый зал,
+78 деталей рельефа планет (их источники указаны в
+<a href="../expedition_planets/ATTRIBUTION.md">expedition_planets/ATTRIBUTION.md</a>),
+<code>icons/obj/fluff/map_previews.dmi</code>, <code>icons/fusion_core.dmi</code>, <code>icons/compact_core.dmi</code>,
+<code>icons/planets.dmi</code>, <code>icons/trade_terminal.dmi</code>, <code>icons/dock_wall.dmi</code> и <code>icons/ship_hatch.dmi</code>.
+Секции стыковочной стены и корабельный шлюз нарисованы для BandaStation в палитре станционных стен и настила (CC BY-SA 3.0). На иллюстрации в руководстве также использованы штатные спрайты стен и пола.
+Реестр содержит permalink, коммиты и SHA-256
+исходников и локальных файлов.
+Превью карт создаётся штатным генератором и сохраняет авторство исходных карт и
+ресурсов; это не самостоятельно нарисованная новая графика.</p>
+<p>CRT-оформление TGUI и SVG-индикаторы созданы кодом для адаптации. Растровые
+референсы других игр в модуль не включены. Штатные компьютерные спрайты, иконки,
+шрифты и остальные существующие ресурсы сохраняют свои исходные уведомления.</p>
+<p>Оригинальные тайловые схемы в <a href="DOCKS_AND_HANGARS.md">гайде по докам и ангарам</a> показывают геометрию по коду. Лицензия — CC BY-SA 3.0.</p>
+<h2 id="торговые-узлы">Торговые узлы</h2>
+<p><code>_maps/map_files/debug/trade_hubs.dmm</code> — новая планировка тестового зала BandaStation
+со штатными стенами, полами, декалями и объектами сборки. Заимствованных планировок
+и новых внешних изображений нет; используются существующие ресурсы TG/BandaStation,
+CC BY-SA 3.0, с сохранением исходных уведомлений.</p>
+<p><code>maps/trade_outpost_*.dmm</code> — семь новых аванпостов на штатных ресурсах TG/BandaStation,
+CC BY-SA 3.0.</p>
+<p><code>icons/trade_terminal.dmi</code> — новый спрайт терминала, созданный встроенным генератором
+изображений OpenAI по предметному референсу пользователя, 2026-11-06. Образцы стиля —
+штатные машины TG/BandaStation (<code>icons/obj/machines/computer.dmi</code>, <code>vending.dmi</code>,
+<code>nuke_terminal.dmi</code>). Спрайт приведён к 32×48 пикселям и доработан автором референса.
+Корпус общий, включённые и разбитые экраны вынесены в отдельные
+слои. Полный вид для редактора карты находится в том же DMI. Референс в репозиторий
+не включён. Лицензия нового ресурса — CC BY-SA 3.0.</p>
+<h2 id="звуки-корабля">Звуки корабля</h2><h3 id="активный-радар">Активный радар</h3>
+<p><code>sound/active_radar_loop.wav</code> — «sci-fi heavy scan» от pyth0n11, CC0 1.0.
+Исходная монофоническая запись PCM16 используется как тихая петля на станционном и корабельном передатчиках. <a href="https://freesound.org/people/pyth0n11/sounds/706448/">Freesound 706448</a></p>
+<h3 id="кнопки-навигационной-консоли">Кнопки навигационной консоли</h3>
+<p><code>sound/navigation_button.wav</code> — собственный звук Junkky__ (Junkkky), предоставленный
+автором 2026-11-08 как <code>SK_BUTTON_INTERFACE_SC-FI (mp3cut.net).wav</code>.
+Автор подтвердил, что сделал запись сам. Для совместимости с BYOND стереозапись
+float32 сведена в моно PCM16; частота 48 кГц и длительность 0,843 с сохранены.
+Рычаг тяги использует прежний штатный щелчок.</p>
+<h3 id="звуки-двигателя">Звуки двигателя</h3><h4 id="крейсерская-тяга">Крейсерская тяга</h4><table><thead><tr><th>Файл</th><th>Источник и обработка</th></tr></thead><tbody>
+<tr><td><code>cruise_start.ogg</code></td><td><code>system.ogg</code> и <code>activation.ogg</code> из существующего VOX, затем «Sci-Fi Large Machine Power-Up» Hybrid_V. Сведено в стерео OGG Vorbis. <a href="https://freesound.org/people/Hybrid_V/sounds/321217/">Freesound 321217, CC BY 4.0</a></td></tr>
+<tr><td><code>cruise_stop.ogg</code></td><td>«power_down.wav» themfish. Громкость снижена, материал перекодирован в стерео OGG Vorbis. <a href="https://freesound.org/people/themfish/sounds/34203/">Freesound 34203, CC BY 4.0</a></td></tr>
+<tr><td><code>cruise_thrust.ogg</code></td><td>«Jet loop 01» MickBoere, на основе «ROCKET START UP» GaryQ (CyberKineticFilms). Сведено в моно, стык сглажен, громкость снижена, перекодировано в OGG Vorbis. <a href="https://freesound.org/people/MickBoere/sounds/269064/">Петля MickBoere, CC0</a> · <a href="https://freesound.org/people/GaryQ/sounds/130202/">Оригинал GaryQ, CC BY 4.0</a></td></tr>
+</tbody></table>
+<p><code>sound/engine/</code> содержит звуки маршевых двигателей, которые проигрывает
+<code>code/ships/ship_audio.dm</code>. Внешние варианты — исходные записи после сведения в моно,
+нормализации пика к −1 дБ и конвертации в OGG Vorbis. Внутренние варианты получены
+из внешних низкочастотным фильтром (срез около 700 Гц) с подъёмом низа под 150 Гц;
+петли обработаны по кругу, чтобы стык остался бесшовным.</p>
+<table><thead><tr><th>Локальные файлы</th><th>Исходная запись</th><th>Автор и условия</th></tr></thead><tbody>
+<tr><td><code>engine_exterior_start.ogg</code>, <code>engine_interior_start.ogg</code></td><td><code>SFX_REACTORS_TAKE-ON_SPACESHIP.wav</code></td><td>vycksounds (Vyck21)</td></tr>
+<tr><td><code>engine_exterior_idle.ogg</code>, <code>engine_interior_idle.ogg</code></td><td><code>SFX_REACTORS_IDLE_SPACESHIP(L).wav</code></td><td>vycksounds (Vyck21)</td></tr>
+<tr><td><code>engine_exterior_stop.ogg</code>, <code>engine_interior_stop.ogg</code></td><td><code>SFX_REACTORS_LAND_SPACESHIP.wav</code></td><td>vycksounds (Vyck21)</td></tr>
+<tr><td><code>engine_exterior_thrust.ogg</code>, <code>engine_interior_thrust.ogg</code></td><td>«Plane Loop», громкость приведена к петле холостого хода</td><td>qubodup, <a href="https://freesound.org/people/qubodup/sounds/184723/">Freesound 184723</a>, CC0 1.0</td></tr>
+</tbody></table>
+<p>Записи vycksounds взяты из набора <a href="https://vycksounds-21.itch.io/spaceship-sfx">Spaceship SFX</a>
+(«SB SPACESHIP TRAVEL»). Условия автора: файлы можно использовать в некоммерческих
+и коммерческих проектах, но нельзя продавать отдельно, как есть, в том числе после
+изменения; автор просит указывать «vycksounds(Vyck21)». Эти файлы не распространяются
+по CC BY-SA 3.0 и сохраняют условия автора.</p>
+<h3 id="существующие-ресурсы-сборки">Существующие ресурсы сборки</h3>
+<p>Остальные звуки берутся из сборки без копирования и изменения. Для них сохраняются
+исходные уведомления:</p>
+<table><thead><tr><th>Назначение</th><th>Ресурс сборки</th><th>Источник и лицензия</th></tr></thead><tbody>
+<tr><td>Розжиг камеры сгорания</td><td><code>sound/items/jet_ignite.ogg</code></td><td>kyles, <a href="https://freesound.org/people/kyles/sounds/453408/">Freesound 453408</a>, CC0; обработка ArcaneMusic, см. <a href="../../sound/attributions.txt">sound/attributions.txt</a></td></tr>
+<tr><td>Продувка камеры сгорания</td><td><code>sound/items/jet_active.ogg</code></td><td>Тот же источник, CC0; очистка шума, небольшое изменение высоты тона, нарезка и конвертация в OGG указаны в исходном уведомлении</td></tr>
+<tr><td>Фон внутри корпуса</td><td><code>sound/ambience/general/shipambience.ogg</code></td><td>Существующий фон <code>/area</code>, участники TG; <a href="../../README.md#license">общая лицензия ресурсов сборки</a>, CC BY-SA 3.0</td></tr>
+<tr><td>Посадка и стыковка</td><td><code>sound/machines/airlock/airlock_latch_hiss.ogg</code></td><td>Usernameis1337, <a href="https://freesound.org/people/Usernameis1337/sounds/632755/">Freesound 632755</a>, CC BY 4.0; см. <a href="../../sound/machines/airlock/attributions.txt">исходное уведомление</a></td></tr>
+</tbody></table>
+<p>Ранее добавленные <code>sound/ship_engine_starts.ogg</code>, <code>sound/ship_engine_processing.ogg</code>,
+<code>sound/ship_engine_stops.ogg</code>, <code>sound/ship_interior_ambience.ogg</code> и
+<code>sound/ship_landing.ogg</code> удалены: их точный источник и условия распространения не
+подтверждены. В <code>ASSETS.json</code> отдельно перечислены звуки посадки и взлёта, перенесённые из Voidcrew.</p>
+<h2 id="границы-записи">Границы записи</h2>
+<p>Подводные модули и неизменённые ресурсы основной Primera целиком здесь не аудируются.</p>
+<p><code>ASSETS.json</code> не содержит AI-комментариев, поскольку JSON их не допускает.
+Текст лицензии скопирован без изменений и не размечается AI-комментариями.</p>
+<h2 id="эмбиент-блюспейс-перехода">Эмбиент блюспейс-перехода</h2>
+<p><code>sound/bluespace_ambience.ogg</code> — эмбиент «In Bluespace», автор dj-34, передан проекту в WAV и перекодирован в стерео OGG Vorbis без других изменений. Звучит на борту один раз с запуска блюспейс-привода и доигрывает до конца.</p>
+<h2 id="hud-delta-817">HUD Delta-817</h2>
+<p>Состояние exit в <code>icons/relay_hud.dmi</code> использует exit-E4.png из предоставленного пользователем архива Dozor-Delta-817-TZ.zip. Состояние heal использует вариант H2 из того же архива, приведённый к 32×32. Имена авторов в архиве не указаны. Пользователь, предоставивший архив, подтвердил право опубликовать обе иконки в этом PR.</p>
+<p><code>icons/relay_heal_cursor.png</code> и <code>icons/relay_reload.dmi</code> подготовлены для интерфейса Delta-817. Спрайты <code>icons/droid_relay_normal.dmi</code>, <code>icons/droid_relay_combat.dmi</code> и <code>icons/droid_relay_commander_combat.dmi</code> предоставлены пользователем для обычного режима, боевых корпусов и командира соответственно.</p>
+<p><code>icons/tanya_grasp.dmi</code> — пиксельная иконка манипулятора с бирюзовым кубиком по выбранному эскизу. Подготовлена с помощью ImageGen и приведена к 32×32.</p>
+<p><code>icons/tanya_normandy.dmi</code> — синее лицо на экране передатчика «Дельта», подготовленное с помощью ImageGen для штатного спрайта синего пинпоинтера.</p>
+<h2 id="речь-дронов-тани">Речь дронов Тани</h2>
+<p><code>icons/tanya_droid_speech.dmi</code> — пузырь речи с тремя бирюзовыми полосами и молнией, созданный с помощью ImageGen и выбранный пользователем для отдельной способности Тани. Изображение приведено к 32×32 и сохранено в DMI с состоянием <code>tanya_droid_speech</code>. <a href="LICENSE-ASSETS-CC-BY-SA-3.0.txt">Лицензия CC BY-SA 3.0</a></p></td></tr></table></main><footer>tgstation.dme <a href="https://github.com/kysovich-rus/Primera/tree/e05c1a7f0eb5f449277654e01e8b76ff94011978">e05c1a7</a> (master) — <a href="https://github.com/SpaceManiac/SpacemanDMM/blob/master/crates/dmdoc/README.md">dmdoc 1.11.0</a></footer></body></html>
